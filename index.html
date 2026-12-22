@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloc App Center — Anesthésie / IADE</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --ink: #1b365d;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b365d 0%, #26497a 100%);
+      color: #fff;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+    .clock-badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .app-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      color: inherit;
+      border: 2px solid var(--border);
+      border-top-width: 6px;
+      border-top-color: var(--app-color, #1b365d);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border-color: var(--app-color, #1b365d);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .logo-link {
+      display: inline-flex;
+      border-radius: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .logo-link:hover,
+    .logo-link:focus-visible {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 3px var(--app-tint, #e2e8f0);
+      outline: none;
+    }
+
+    .app-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      background-color: var(--app-tint, #eef2f5);
+      border: 2px solid var(--app-color, #cbd5e1);
+    }
+
+    .app-title-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .app-title-link:hover .app-title {
+      text-decoration: underline;
+    }
+    .app-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .app-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--app-tint, #eef2f5);
+      color: var(--app-color, #1b365d);
+    }
+
+    .app-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .card-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--app-color, #1b365d);
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .card-cta:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Bloc App Center</h1>
+        <p>Portail des applications du service d'Anesthésie / IADE</p>
+      </div>
+      <div class="clock-badge" id="today-date"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="apps-grid"></div>
+  </main>
+
+  <footer>
+    Équipe IADE — Pasteur 2 • Raccourci unique poste de bloc
+  </footer>
+
+  <script>
+    // Remplacer chaque "url" par l'adresse GitHub Pages exacte de l'application correspondante
+    const APPS = [
+      {
+        name: "OverTVO",
+        tag: "Bloc Opératoire",
+        desc: "Traçabilité et suivi des dépassements de temps de vacation opératoire (TVO).",
+        url: "https://TON-COMPTE.github.io/OverTVO/",
+        logo: "./logo-overTVO.png.jpeg",
+        fallbackEmoji: "⏱️",
+        color: "#d93829",
+        tint: "#fdecea"
+      },
+      {
+        name: "Traça Respi Bloc",
+        tag: "Bloc Opératoire",
+        desc: "Traçabilité des contrôles et vérifications des respirateurs au bloc opératoire.",
+        url: "https://TON-COMPTE.github.io/Traca-Respi-Bloc/",
+        logo: "",
+        fallbackEmoji: "🫁",
+        color: "#1b365d",
+        tint: "#e8eef5"
+      },
+      {
+        name: "Traça Respi SSPI",
+        tag: "Salle de Réveil",
+        desc: "Traçabilité et suivi des respirateurs en Salle de Surveillance Post-Interventionnelle.",
+        url: "https://TON-COMPTE.github.io/Traca-Respi-SSPI/",
+        logo: "",
+        fallbackEmoji: "🩺",
+        color: "#0284c7",
+        tint: "#e0f2fe"
+      },
+      {
+        name: "IADE Eats",
+        tag: "Vie d'équipe",
+        desc: "Organisation des repas, commandes groupées et pauses de l'équipe IADE.",
+        url: "https://TON-COMPTE.github.io/IADE-Eats/",
+        logo: "",
+        fallbackEmoji: "🍽️",
+        color: "#16a34a",
+        tint: "#dcfce7"
+      }
+    ];
+
+    document.getElementById("today-date").innerText =
+      new Date().toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+    const grid = document.getElementById("apps-grid");
+    APPS.forEach(app => {
+      const card = document.createElement("article");
+      card.className = "app-card";
+      card.style.setProperty("--app-color", app.color);
+      card.style.setProperty("--app-tint", app.tint);
+
+      const logoLink = document.createElement("a");
+      logoLink.className = "logo-link";
+      logoLink.href = app.url;
+      logoLink.target = "_blank";
+      logoLink.rel = "noopener noreferrer";
+      logoLink.setAttribute("aria-label", `Ouvrir ${app.name}`);
+
+      if (app.logo) {
+        const img = document.createElement("img");
+        img.src = app.logo;
+        img.alt = `Logo ${app.name}`;
+        img.className = "app-icon";
+        img.addEventListener("error", () => {
+          const fallback = document.createElement("span");
+          fallback.className = "app-icon app-icon-fallback";
+          fallback.setAttribute("aria-hidden", "true");
+          fallback.textContent = app.fallbackEmoji;
+          img.replaceWith(fallback);
+        }, { once: true });
+        logoLink.appendChild(img);
+      } else {
+        const fallback = document.createElement("span");
+        fallback.className = "app-icon app-icon-fallback";
+        fallback.setAttribute("aria-hidden", "true");
+        fallback.textContent = app.fallbackEmoji;
+        logoLink.appendChild(fallback);
+      }
+
+      const titleLink = document.createElement("a");
+      titleLink.className = "app-title-link";
+      titleLink.href = app.url;
+      titleLink.target = "_blank";
+      titleLink.rel = "noopener noreferrer";
+      titleLink.innerHTML = `
+        <div class="app-title">${app.name}</div>
+        <span class="app-tag">${app.tag}</span>
+      `;
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+      top.append(logoLink, titleLink);
+
+      const desc = document.createElement("p");
+      desc.className = "app-desc";
+      desc.textContent = app.desc;
+
+      const body = document.createElement("div");
+      body.append(top, desc);
+
+      const ctaLink = document.createElement("a");
+      ctaLink.className = "card-cta";
+      ctaLink.href = app.url;
+      ctaLink.target = "_blank";
+      ctaLink.rel = "noopener noreferrer";
+      ctaLink.innerHTML = `<span>Ouvrir l'application</span><span>↗</span>`;
+
+      card.append(body, ctaLink);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
