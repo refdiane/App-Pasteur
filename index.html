@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bloc App Center — Anesthésie / IADE</title>
+  <title>App Pasteur — Anesthésie / IADE</title>
+  <link rel="apple-touch-icon" href="./logo%20App%20Pasteur.jpeg">
+  <link rel="icon" type="image/jpeg" href="./logo%20App%20Pasteur.jpeg">
   <style>
     :root {
       --bg: #f4f6f8;
@@ -24,7 +26,7 @@
     header {
       background: linear-gradient(135deg, #1b365d 0%, #26497a 100%);
       color: #fff;
-      padding: 22px 24px;
+      padding: 20px 24px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     }
     .header-inner {
@@ -36,14 +38,29 @@
       gap: 16px;
       flex-wrap: wrap;
     }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background-color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    }
     header h1 {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 900;
       letter-spacing: -0.3px;
     }
     header p {
       font-size: 0.9rem;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 4px;
     }
     .clock-badge {
@@ -181,9 +198,12 @@
 <body>
   <header>
     <div class="header-inner">
-      <div>
-        <h1>Bloc App Center</h1>
-        <p>Portail des applications du service d'Anesthésie / IADE</p>
+      <div class="brand">
+        <img src="./logo%20App%20Pasteur.jpeg" alt="Logo App Pasteur" class="brand-logo">
+        <div>
+          <h1>App Pasteur</h1>
+          <p>Portail des applications du service d'Anesthésie / IADE</p>
+        </div>
       </div>
       <div class="clock-badge" id="today-date"></div>
     </div>
@@ -198,14 +218,14 @@
   </footer>
 
   <script>
-    // Remplacer chaque "url" par l'adresse GitHub Pages exacte de l'application correspondante
+    // Vérifier que les URLs correspondent aux dépôts GitHub Pages exacts de chaque application
     const APPS = [
       {
         name: "OverTVO",
         tag: "Bloc Opératoire",
         desc: "Traçabilité et suivi des dépassements de temps de vacation opératoire (TVO).",
-        url: "https://TON-COMPTE.github.io/OverTVO/",
-        logo: "./logo-overTVO.png.jpeg",
+        url: "https://refdiane.github.io/OverTVO/",
+        logo: "./logo-OverTVO.jpeg",
         fallbackEmoji: "⏱️",
         color: "#d93829",
         tint: "#fdecea"
@@ -214,8 +234,8 @@
         name: "Traça Respi Bloc",
         tag: "Bloc Opératoire",
         desc: "Traçabilité des contrôles et vérifications des respirateurs au bloc opératoire.",
-        url: "https://TON-COMPTE.github.io/Traca-Respi-Bloc/",
-        logo: "",
+        url: "https://refdiane.github.io/Traca-Respi-Bloc/",
+        logo: "./logo-bloc.png",
         fallbackEmoji: "🫁",
         color: "#1b365d",
         tint: "#e8eef5"
@@ -224,8 +244,8 @@
         name: "Traça Respi SSPI",
         tag: "Salle de Réveil",
         desc: "Traçabilité et suivi des respirateurs en Salle de Surveillance Post-Interventionnelle.",
-        url: "https://TON-COMPTE.github.io/Traca-Respi-SSPI/",
-        logo: "",
+        url: "https://refdiane.github.io/Traca-Respi-SSPI/",
+        logo: "./logo-sspi.png",
         fallbackEmoji: "🩺",
         color: "#0284c7",
         tint: "#e0f2fe"
@@ -234,8 +254,8 @@
         name: "IADE Eats",
         tag: "Vie d'équipe",
         desc: "Organisation des repas, commandes groupées et pauses de l'équipe IADE.",
-        url: "https://TON-COMPTE.github.io/IADE-Eats/",
-        logo: "",
+        url: "https://refdiane.github.io/IADE-Eats/",
+        logo: "./IADE%20Eat's%20LOGO.jpg",
         fallbackEmoji: "🍽️",
         color: "#16a34a",
         tint: "#dcfce7"
@@ -272,50 +292,4 @@
         img.addEventListener("error", () => {
           const fallback = document.createElement("span");
           fallback.className = "app-icon app-icon-fallback";
-          fallback.setAttribute("aria-hidden", "true");
-          fallback.textContent = app.fallbackEmoji;
-          img.replaceWith(fallback);
-        }, { once: true });
-        logoLink.appendChild(img);
-      } else {
-        const fallback = document.createElement("span");
-        fallback.className = "app-icon app-icon-fallback";
-        fallback.setAttribute("aria-hidden", "true");
-        fallback.textContent = app.fallbackEmoji;
-        logoLink.appendChild(fallback);
-      }
-
-      const titleLink = document.createElement("a");
-      titleLink.className = "app-title-link";
-      titleLink.href = app.url;
-      titleLink.target = "_blank";
-      titleLink.rel = "noopener noreferrer";
-      titleLink.innerHTML = `
-        <div class="app-title">${app.name}</div>
-        <span class="app-tag">${app.tag}</span>
-      `;
-
-      const top = document.createElement("div");
-      top.className = "card-top";
-      top.append(logoLink, titleLink);
-
-      const desc = document.createElement("p");
-      desc.className = "app-desc";
-      desc.textContent = app.desc;
-
-      const body = document.createElement("div");
-      body.append(top, desc);
-
-      const ctaLink = document.createElement("a");
-      ctaLink.className = "card-cta";
-      ctaLink.href = app.url;
-      ctaLink.target = "_blank";
-      ctaLink.rel = "noopener noreferrer";
-      ctaLink.innerHTML = `<span>Ouvrir l'application</span><span>↗</span>`;
-
-      card.append(body, ctaLink);
-      grid.appendChild(card);
-    });
-  </script>
-</body>
-</html>
+          fallback.setAttribute("aria-hidden
