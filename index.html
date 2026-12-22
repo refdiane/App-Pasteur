@@ -292,4 +292,50 @@
         img.addEventListener("error", () => {
           const fallback = document.createElement("span");
           fallback.className = "app-icon app-icon-fallback";
-          fallback.setAttribute("aria-hidden
+          fallback.setAttribute("aria-hidden", "true");
+          fallback.textContent = app.fallbackEmoji;
+          img.replaceWith(fallback);
+        }, { once: true });
+        logoLink.appendChild(img);
+      } else {
+        const fallback = document.createElement("span");
+        fallback.className = "app-icon app-icon-fallback";
+        fallback.setAttribute("aria-hidden", "true");
+        fallback.textContent = app.fallbackEmoji;
+        logoLink.appendChild(fallback);
+      }
+
+      const titleLink = document.createElement("a");
+      titleLink.className = "app-title-link";
+      titleLink.href = app.url;
+      titleLink.target = "_blank";
+      titleLink.rel = "noopener noreferrer";
+      titleLink.innerHTML = `
+        <div class="app-title">${app.name}</div>
+        <span class="app-tag">${app.tag}</span>
+      `;
+
+      const top = document.createElement("div");
+      top.className = "card-top";
+      top.append(logoLink, titleLink);
+
+      const desc = document.createElement("p");
+      desc.className = "app-desc";
+      desc.textContent = app.desc;
+
+      const body = document.createElement("div");
+      body.append(top, desc);
+
+      const ctaLink = document.createElement("a");
+      ctaLink.className = "card-cta";
+      ctaLink.href = app.url;
+      ctaLink.target = "_blank";
+      ctaLink.rel = "noopener noreferrer";
+      ctaLink.innerHTML = `<span>Ouvrir l'application</span><span>↗</span>`;
+
+      card.append(body, ctaLink);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
