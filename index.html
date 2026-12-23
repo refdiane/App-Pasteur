@@ -6,29 +6,25 @@
   <title>App Pasteur — Anesthésie / IADE</title>
   <link rel="apple-touch-icon" href="./logo%20App%20Pasteur.jpeg">
   <link rel="icon" type="image/jpeg" href="./logo%20App%20Pasteur.jpeg">
-  <!-- Polices Google : Luckiest Guy pour le style Simpsons, Nunito pour les textes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --simpson-yellow: #FFD90F;
-      --simpson-blue: #3399FF;
       --simpson-blue-dark: #1b365d;
       --simpson-orange: #F28C00;
-      --bg-sky: #4299E1;
       --card-bg: #ffffff;
       --text-ink: #1b365d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    
+
     body {
       font-family: 'Nunito', system-ui, -apple-system, sans-serif;
       color: var(--text-ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      /* Fond ciel bleu cartoon avec nuages style Simpsons */
       background-color: #52a6ff;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='skyGrad' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233890ff'/%3E%3Cstop offset='100%25' stop-color='%2374b3ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23skyGrad)'/%3E%3Cg fill='%23ffffff' opacity='0.92'%3E%3Cpath d='M200 150 C180 150, 160 170, 160 190 C140 190, 130 210, 140 225 C140 240, 160 250, 180 250 C190 265, 220 265, 235 250 C250 260, 275 255, 280 240 C295 235, 300 215, 290 200 C290 180, 270 165, 250 165 C240 150, 215 150, 200 150 Z'/%3E%3Cpath d='M750 100 C730 100, 715 115, 715 130 C695 130, 685 150, 695 165 C695 180, 715 190, 735 190 C745 205, 775 205, 790 190 C805 200, 830 195, 835 180 C850 175, 855 155, 845 140 C845 120, 825 105, 805 105 C795 100, 765 100, 750 100 Z'/%3E%3Cpath d='M1200 180 C1180 180, 1160 200, 1160 220 C1140 220, 1130 240, 1140 255 C1140 270, 1160 280, 1180 280 C1190 295, 1220 295, 1235 280 C1250 290, 1275 285, 1280 270 C1295 265, 1300 245, 1290 230 C1290 210, 1270 195, 1250 195 C1240 180, 1215 180, 1200 180 Z'/%3E%3Cpath d='M100 520 C80 520, 60 540, 60 560 C40 560, 30 580, 40 595 C40 610, 60 620, 80 620 C90 635, 120 635, 135 620 C150 630, 175 625, 180 610 C195 605, 200 585, 190 570 C190 550, 170 535, 150 535 C140 520, 115 520, 100 520 Z'/%3E%3Cpath d='M980 540 C960 540, 940 560, 940 580 C920 580, 910 600, 920 615 C920 630, 940 640, 960 640 C970 655, 1000 655, 1015 640 C1030 650, 1055 645, 1060 630 C1075 625, 1080 605, 1070 590 C1070 570, 1050 555, 1030 555 C1020 540, 995 540, 980 540 Z'/%3E%3Cpath d='M550 650 C530 650, 510 670, 510 690 C490 690, 480 710, 490 725 C490 740, 510 750, 530 750 C540 765, 570 765, 585 750 C600 760, 625 755, 630 740 C645 735, 650 715, 640 700 C640 680, 620 665, 600 665 C590 650, 565 650, 550 650 Z'/%3E%3C/g%3E%3C/svg%3E");
       background-size: cover;
@@ -41,7 +37,7 @@
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border-bottom: 4px solid #000;
-      padding: 24px 24px;
+      padding: 22px 24px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
     .header-inner {
@@ -68,11 +64,9 @@
       flex-shrink: 0;
       box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
     }
-
-    /* Typographie des Simpsons pour "App Pasteur" */
     header h1 {
       font-family: 'Luckiest Guy', cursive, sans-serif;
-      font-size: 2.7rem;
+      font-size: 2.6rem;
       letter-spacing: 1.5px;
       color: var(--simpson-yellow);
       text-transform: uppercase;
@@ -80,16 +74,16 @@
       line-height: 1.1;
       display: inline-block;
       -webkit-text-stroke: 1.5px #000;
-      text-shadow: 
-        2px 2px 0 #000, 
-        -2px 2px 0 #000, 
-        2px -2px 0 #000, 
+      text-shadow:
+        2px 2px 0 #000,
+        -2px 2px 0 #000,
+        2px -2px 0 #000,
         -2px -2px 0 #000,
-        3px 4px 0 var(--simpson-orange), 
+        3px 4px 0 var(--simpson-orange),
         5px 6px 0 var(--simpson-blue-dark);
     }
     header p {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: #fff;
       background-color: var(--simpson-blue-dark);
@@ -100,17 +94,34 @@
       border: 2px solid #000;
       box-shadow: 2px 2px 0 #000;
     }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .clock-badge {
       font-family: 'Luckiest Guy', cursive, sans-serif;
       background: var(--simpson-yellow);
       color: #000;
       padding: 8px 16px;
       border-radius: 20px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       border: 2.5px solid #000;
       box-shadow: 3px 3px 0 #000;
-      letter-spacing: 0.5px;
     }
+    .btn-lock {
+      font-family: 'Luckiest Guy', cursive, sans-serif;
+      background: #fff;
+      color: #000;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      border: 2.5px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      cursor: pointer;
+    }
+    .btn-lock:hover { background: #fee2e2; }
 
     main {
       max-width: 960px;
@@ -119,13 +130,11 @@
       padding: 0 20px;
       flex: 1;
     }
-
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 24px;
     }
-
     .app-card {
       display: flex;
       flex-direction: column;
@@ -144,28 +153,28 @@
       transform: translateY(-4px);
       box-shadow: 8px 8px 0 #000;
     }
-
     .card-top {
       display: flex;
       align-items: center;
       gap: 14px;
       margin-bottom: 14px;
     }
-
-    .logo-link {
+    .logo-btn {
       display: inline-flex;
       border-radius: 14px;
-      text-decoration: none;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
       flex-shrink: 0;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .logo-link:hover,
-    .logo-link:focus-visible {
+    .logo-btn:hover,
+    .logo-btn:focus-visible {
       transform: scale(1.08) rotate(-2deg);
       box-shadow: 0 0 0 3px #000;
       outline: none;
     }
-
     .app-icon {
       width: 66px;
       height: 66px;
@@ -180,20 +189,19 @@
       border: 2.5px solid #000;
       box-shadow: 2px 2px 0 #000;
     }
-
-    .app-title-link {
-      text-decoration: none;
+    .app-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
       color: inherit;
     }
-    .app-title-link:hover .app-title {
+    .app-title-btn:hover .app-title {
       color: var(--app-color, var(--text-ink));
       text-decoration: underline;
     }
-    .app-title {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--text-ink);
-    }
+    .app-title { font-size: 1.25rem; font-weight: 900; color: var(--text-ink); }
     .app-tag {
       display: inline-block;
       margin-top: 4px;
@@ -207,7 +215,6 @@
       color: #000;
       border: 1.5px solid #000;
     }
-
     .app-desc {
       font-size: 0.92rem;
       color: #334155;
@@ -215,12 +222,11 @@
       margin-bottom: 18px;
       font-weight: 600;
     }
-
     .card-cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      text-decoration: none;
+      width: 100%;
       font-family: 'Luckiest Guy', cursive, sans-serif;
       font-size: 0.95rem;
       letter-spacing: 0.4px;
@@ -230,6 +236,7 @@
       border-radius: 10px;
       border: 2.5px solid #000;
       box-shadow: 2px 2px 0 #000;
+      cursor: pointer;
       transition: background-color 0.1s ease, transform 0.1s ease;
     }
     .card-cta:hover {
@@ -245,9 +252,134 @@
       color: #fff;
       text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
     }
+
+    /* Modale de connexion avec Wiggum */
+    #portal-login-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .login-box {
+      background: #fff;
+      border: 4px solid #000;
+      border-radius: 18px;
+      box-shadow: 7px 7px 0 #000;
+      max-width: 580px;
+      width: 100%;
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .wiggum-img {
+      width: 136px;
+      height: auto;
+      max-height: 210px;
+      object-fit: contain;
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+    .login-form {
+      flex: 1;
+      min-width: 230px;
+      text-align: left;
+    }
+    .login-form h2 {
+      font-family: 'Luckiest Guy', cursive, sans-serif;
+      color: var(--simpson-yellow);
+      -webkit-text-stroke: 1.2px #000;
+      text-shadow: 2px 2px 0 #000;
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+    .login-form p.sub {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .login-field { margin-bottom: 10px; }
+    .login-field label { display: block; font-size: 0.85rem; font-weight: 800; color: #000; }
+    .login-field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 2px solid #000;
+      border-radius: 8px;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+    .login-remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #334155;
+      margin-bottom: 12px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .login-error {
+      display: none;
+      color: #dc2626;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .btn-unlock {
+      width: 100%;
+      padding: 11px;
+      border: 2.5px solid #000;
+      border-radius: 10px;
+      background: var(--simpson-yellow);
+      color: #000;
+      font-family: 'Luckiest Guy', cursive, sans-serif;
+      font-size: 1.05rem;
+      box-shadow: 3px 3px 0 #000;
+      cursor: pointer;
+    }
+    .btn-unlock:hover { background: #ffe44d; }
   </style>
 </head>
 <body>
+  <div id="portal-login-modal">
+    <div class="login-box">
+      <img
+        src="./Wingum.png.png"
+        alt="Chef Wiggum"
+        class="wiggum-img"
+        onerror="this.style.display='none';"
+      >
+      <form id="portal-login-form" class="login-form" onsubmit="handlePortalLogin(event)">
+        <h2>Contrôle d'accès</h2>
+        <p class="sub">Code unique pour déverrouiller App Pasteur et les applications.</p>
+
+        <div class="login-field">
+          <label for="portal-auth-id">Identifiant</label>
+          <input id="portal-auth-id" type="text" required autocomplete="username">
+        </div>
+
+        <div class="login-field">
+          <label for="portal-auth-pass">Code / Mot de passe</label>
+          <input id="portal-auth-pass" type="password" required autocomplete="current-password">
+        </div>
+
+        <label class="login-remember">
+          <input id="portal-remember" type="checkbox" checked>
+          Rester connecté sur ce poste
+        </label>
+
+        <p id="portal-login-error" class="login-error">Identifiant ou code incorrect.</p>
+        <button type="submit" class="btn-unlock">Déverrouiller</button>
+      </form>
+    </div>
+  </div>
+
   <header>
     <div class="header-inner">
       <div class="brand">
@@ -258,7 +390,10 @@
           <p>Portail des applications du service d'Anesthésie / IADE</p>
         </div>
       </div>
-      <div class="clock-badge" id="today-date"></div>
+      <div class="header-actions">
+        <div class="clock-badge" id="today-date"></div>
+        <button type="button" class="btn-lock" onclick="lockPortal()">Verrouiller</button>
+      </div>
     </div>
   </header>
 
@@ -271,12 +406,18 @@
   </footer>
 
   <script>
+    const PORTAL_AUTH = {
+      id: "CHUnice",
+      code: "2974",
+      storageKey: "app_pasteur_session_v1"
+    };
+
     const APPS = [
       {
         name: "OverTVO",
         tag: "Bloc Opératoire",
         desc: "Traçabilité et suivi des dépassements de temps de vacation opératoire (TVO).",
-        url: "https://refdiane.github.io/Over-TVO/",
+        url: "https://refdiane.github.io/OverTVO/",
         logo: "./logo-OverTVO.jpeg",
         fallbackEmoji: "⏱️",
         color: "#d93829",
@@ -286,7 +427,7 @@
         name: "Traça Respi Bloc",
         tag: "Bloc Opératoire",
         desc: "Traçabilité des contrôles et vérifications des respirateurs au bloc opératoire.",
-        url: "https://refdiane.github.io/Traca-respi-BLOC/",
+        url: "https://refdiane.github.io/Traca-Respi-Bloc/",
         logo: "./logo-bloc.png",
         fallbackEmoji: "🫁",
         color: "#1b365d",
@@ -296,7 +437,7 @@
         name: "Traça Respi SSPI",
         tag: "Salle de Réveil",
         desc: "Traçabilité et suivi des respirateurs en Salle de Surveillance Post-Interventionnelle.",
-        url: "https://refdiane.github.io/Traca-respi-SSPI/",
+        url: "https://refdiane.github.io/Traca-Respi-SSPI/",
         logo: "./logo-sspi.png",
         fallbackEmoji: "🩺",
         color: "#0284c7",
@@ -306,13 +447,75 @@
         name: "IADE Eats",
         tag: "Vie d'équipe",
         desc: "Organisation des repas, commandes groupées et pauses de l'équipe IADE.",
-        url: "https://refdiane.github.io/IADE-eats/",
+        url: "https://refdiane.github.io/IADE-Eats/",
         logo: "./IADE%20Eat's%20LOGO.jpg",
         fallbackEmoji: "🍽️",
         color: "#16a34a",
         tint: "#dcfce7"
       }
     ];
+
+    function getPortalSession() {
+      try {
+        const raw = localStorage.getItem(PORTAL_AUTH.storageKey) || sessionStorage.getItem(PORTAL_AUTH.storageKey);
+        if (!raw) return null;
+        const session = JSON.parse(raw);
+        return session && session.ok ? session : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function unlockPortal(id, code, remember = true) {
+      if (id.trim() !== PORTAL_AUTH.id || code.trim() !== PORTAL_AUTH.code) {
+        return false;
+      }
+      const payload = {
+        ok: true,
+        token: btoa(`${PORTAL_AUTH.id}:${PORTAL_AUTH.code}`)
+      };
+      if (remember) {
+        localStorage.setItem(PORTAL_AUTH.storageKey, JSON.stringify(payload));
+      } else {
+        sessionStorage.setItem(PORTAL_AUTH.storageKey, JSON.stringify(payload));
+      }
+      return true;
+    }
+
+    function lockPortal() {
+      localStorage.removeItem(PORTAL_AUTH.storageKey);
+      sessionStorage.removeItem(PORTAL_AUTH.storageKey);
+      document.getElementById("portal-auth-pass").value = "";
+      document.getElementById("portal-login-error").style.display = "none";
+      document.getElementById("portal-login-modal").style.display = "flex";
+    }
+
+    function handlePortalLogin(event) {
+      event.preventDefault();
+      const id = document.getElementById("portal-auth-id").value;
+      const code = document.getElementById("portal-auth-pass").value;
+      const remember = document.getElementById("portal-remember").checked;
+      const errEl = document.getElementById("portal-login-error");
+
+      if (unlockPortal(id, code, remember)) {
+        errEl.style.display = "none";
+        document.getElementById("portal-login-modal").style.display = "none";
+      } else {
+        errEl.style.display = "block";
+      }
+    }
+
+    function openAppWithPortalAuth(baseUrl) {
+      const session = getPortalSession();
+      if (!session || !session.ok) {
+        document.getElementById("portal-login-modal").style.display = "flex";
+        return;
+      }
+      const url = new URL(baseUrl);
+      url.searchParams.set("from", "app-pasteur");
+      url.searchParams.set("auth", session.token);
+      window.open(url.toString(), "_blank", "noopener,noreferrer");
+    }
 
     document.getElementById("today-date").innerText =
       new Date().toLocaleDateString("fr-FR", {
@@ -329,12 +532,11 @@
       card.style.setProperty("--app-color", app.color);
       card.style.setProperty("--app-tint", app.tint);
 
-      const logoLink = document.createElement("a");
-      logoLink.className = "logo-link";
-      logoLink.href = app.url;
-      logoLink.target = "_blank";
-      logoLink.rel = "noopener noreferrer";
-      logoLink.setAttribute("aria-label", `Ouvrir ${app.name}`);
+      const logoBtn = document.createElement("button");
+      logoBtn.type = "button";
+      logoBtn.className = "logo-btn";
+      logoBtn.setAttribute("aria-label", `Ouvrir ${app.name}`);
+      logoBtn.onclick = () => openAppWithPortalAuth(app.url);
 
       if (app.logo) {
         const img = document.createElement("img");
@@ -343,33 +545,32 @@
         img.className = "app-icon";
         img.addEventListener("error", () => {
           const fallback = document.createElement("span");
-          fallback.className = "app-icon app-icon-fallback";
+          fallback.className = "app-icon";
           fallback.setAttribute("aria-hidden", "true");
           fallback.textContent = app.fallbackEmoji;
           img.replaceWith(fallback);
         }, { once: true });
-        logoLink.appendChild(img);
+        logoBtn.appendChild(img);
       } else {
         const fallback = document.createElement("span");
-        fallback.className = "app-icon app-icon-fallback";
+        fallback.className = "app-icon";
         fallback.setAttribute("aria-hidden", "true");
         fallback.textContent = app.fallbackEmoji;
-        logoLink.appendChild(fallback);
+        logoBtn.appendChild(fallback);
       }
 
-      const titleLink = document.createElement("a");
-      titleLink.className = "app-title-link";
-      titleLink.href = app.url;
-      titleLink.target = "_blank";
-      titleLink.rel = "noopener noreferrer";
-      titleLink.innerHTML = `
+      const titleBtn = document.createElement("button");
+      titleBtn.type = "button";
+      titleBtn.className = "app-title-btn";
+      titleBtn.onclick = () => openAppWithPortalAuth(app.url);
+      titleBtn.innerHTML = `
         <div class="app-title">${app.name}</div>
         <span class="app-tag">${app.tag}</span>
       `;
 
       const top = document.createElement("div");
       top.className = "card-top";
-      top.append(logoLink, titleLink);
+      top.append(logoBtn, titleBtn);
 
       const desc = document.createElement("p");
       desc.className = "app-desc";
@@ -378,15 +579,20 @@
       const body = document.createElement("div");
       body.append(top, desc);
 
-      const ctaLink = document.createElement("a");
-      ctaLink.className = "card-cta";
-      ctaLink.href = app.url;
-      ctaLink.target = "_blank";
-      ctaLink.rel = "noopener noreferrer";
-      ctaLink.innerHTML = `<span>Ouvrir l'application</span><span>↗</span>`;
+      const ctaBtn = document.createElement("button");
+      ctaBtn.type = "button";
+      ctaBtn.className = "card-cta";
+      ctaBtn.onclick = () => openAppWithPortalAuth(app.url);
+      ctaBtn.innerHTML = `<span>Ouvrir l'application</span><span>↗</span>`;
 
-      card.append(body, ctaLink);
+      card.append(body, ctaBtn);
       grid.appendChild(card);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (getPortalSession()) {
+        document.getElementById("portal-login-modal").style.display = "none";
+      }
     });
   </script>
 </body>
