@@ -339,6 +339,55 @@ footer {
   cursor: pointer;
 }
 .btn-unlock:hover { background: #ffe44d; }
+.daily-quote-footer {
+  max-width: 960px;
+  width: calc(100% - 40px);
+  margin: 0 auto 14px auto;
+  background: rgba(255, 255, 255, 0.96);
+  border: 3.5px solid #000;
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 5px 5px 0 #000;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.daily-quote-img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 2.5px solid #000;
+  background: var(--simpson-yellow, #FFD90F);
+  padding: 4px;
+}
+.daily-quote-text {
+  flex: 1;
+  text-align: left;
+}
+.daily-quote-label {
+  font-family: 'Luckiest Guy', cursive, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: var(--simpson-blue-dark, #1b365d);
+  margin-bottom: 4px;
+}
+.daily-quote-phrase {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #000;
+  line-height: 1.4;
+}
+@media (max-width: 600px) {
+  .daily-quote-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+  .daily-quote-text {
+    text-align: center;
+  }
+}
 </style>
 </head>
 <body>
@@ -386,6 +435,14 @@ footer {
 <main>
   <div class="grid" id="apps-grid"></div>
 </main>
+  
+<section class="daily-quote-footer" aria-label="Dicton du jour">
+  <img id="daily-quote-img" class="daily-quote-img" alt="Personnage du jour" onerror="this.style.display='none';">
+  <div class="daily-quote-text">
+    <div class="daily-quote-label" id="daily-quote-label">Dicton zen du jour</div>
+    <p class="daily-quote-phrase" id="daily-quote-phrase"></p>
+  </div>
+</section>
 
 <footer>
   Équipe IADE - Pasteur 2 Raccourci unique poste de bloc
@@ -441,6 +498,143 @@ const APPS = [
   }
 ];
 
+const QUOTE_IMAGES = [
+  "Auto simpson.png",
+  "Bart Simpson.png",
+  "Homer Simpson.png",
+  "Lisa simpson.png",
+  "Maggie Simpson.png",
+  "Marge Simpson.png",
+  "Mr Burns.png",
+  "Ned Flanders.png",
+  "Petitpapanoel.png",
+  "Soeurs de Marge.png"
+];
+
+const ZEN_QUOTES = [
+  "Inspire profondément, expire lentement… et laisse la pendule tourner sans toi.",
+  "Le calme intérieur, c'est quand le scope est sage et que ton café est encore chaud.",
+  "Lâcher prise au bloc, ce n'est pas baisser la garde, c'est cesser de lutter contre l'heure.",
+  "Un souffle régulier vaut mieux qu'un soupir théâtral.",
+  "La sérénité commence dès que tu acceptes que le programme a son propre karma.",
+  "Respire : même l'air ambiant est plus détendu quand personne ne hausse le ton.",
+  "L'immobilité de l'esprit est la meilleure préoxygénation de la journée.",
+  "Ne poursuis pas la minute qui file : accueille celle qui arrive.",
+  "Un esprit apaisé fait des gestes nets, même quand la salle s'agite.",
+  "Le vrai zen de garde, c'est d'accepter ce qu'on ne maîtrise pas… et de vérifier le reste.",
+  "Que l'endormissement soit aussi doux qu'un dimanche sans réveil.",
+  "Un bon voyage commence toujours par une voix posée et une intention claire.",
+  "Fermer les yeux en confiance : le premier poème de la vacation.",
+  "Pas de précipitation : la sieste arrive toujours à l'heure qui lui convient.",
+  "Offrir du silence à celui qui avait trop de bruit dans la tête.",
+  "La douceur est une technique qui ne demande jamais de batterie.",
+  "Un “ça va aller” tranquille vaut parfois mieux qu'une grande démonstration.",
+  "L'art d'accompagner le sommeil comme on accompagne la marée.",
+  "Moins de tension dans les épaules, plus de clarté dans le geste.",
+  "Le voyage est court quand le capitaine a le pouls calme.",
+  "Écouter les alarmes sans épouser leur panique : voilà le vrai yoga du bloc.",
+  "Une courbe paisible est un haïku que tout le monde comprend.",
+  "Regarder l'écran comme un jardinier regarde le ciel : attentif, mais pas crispé.",
+  "La pleine conscience, c'est remarquer que le câble est déjà noué… et le démêler sans juron.",
+  "Le silence entre deux bips est souvent le meilleur moment de la journée.",
+  "Ajuster un réglage, c'est accorder un instrument, pas livrer un duel.",
+  "La clarté vient quand on cesse de vouloir tout contrôler d'un coup.",
+  "Observer sans juger : le scope, le patient, et même l'estimation de fin de cas.",
+  "Quand le rythme est juste, même le temps semble faire une pause.",
+  "Garder l'œil vif et le front lisse : discipline de moine, réflexes de bloc.",
+  "Le temps est relatif ; la TVO l'est encore davantage.",
+  "Ne te fâche pas contre l'horloge : elle ne fait que répéter ce qu'on lui a dit.",
+  "“Encore dix minutes” n'est pas un mensonge, c'est une méditation sur l'impermanence.",
+  "Accepter le retard avec élégance, c'est économiser deux migraines.",
+  "La patience est la seule seringue qu'on ne peut pas commander à la pharmacie.",
+  "Chaque chose en son temps, y compris la fermeture cutanée.",
+  "Le bon rythme n'est pas celui qui va vite, c'est celui qui tient jusqu'au bout.",
+  "Faire confiance au processus, même quand le dernier cas fait de la résistance.",
+  "Une fin de vacation paisible se prépare dès le premier check du matin.",
+  "Le présent est suffisant : ne dépense pas ton énergie dans l'heure suivante.",
+  "La cérémonie du café est le seul moment où l'on médite debout.",
+  "Boire chaud quand c'est encore chaud : un acte de résistance zen.",
+  "La pause n'est pas une fuite, c'est un retour au centre.",
+  "Un carré de chocolat partagé vaut bien trois réunions de cadrage.",
+  "Savourer la relève comme un bol de thé après la pluie.",
+  "Le vrai minimalisme, c'est un chariot bien rangé et une tête légère.",
+  "S'asseoir deux minutes sans rien tenir : luxe discret du service.",
+  "La gratitude du matin : une capsule intacte et un collègue souriant.",
+  "Prendre soin de soi, c'est aussi garder de la marge pour les autres.",
+  "Même tiède, le café reste un geste d'amour envers ton futur toi.",
+  "Deux paires d'yeux valent mieux qu'un ego qui s'ignore.",
+  "Passer le relais en paix, c'est offrir un jardin propre au suivant.",
+  "La bienveillance au bloc coupe la fatigue en deux.",
+  "Un sourire au-dessus du masque traverse toutes les cloisons.",
+  "Parler bas pour entendre clair : écologie sonore du bloc.",
+  "L'écoute silencieuse est souvent la meilleure transmission.",
+  "Chacun porte sa part de lumière… et parfois sa part de raccord.",
+  "La solidarité de couloir est le plus doux des coussins.",
+  "Accueillir la question de l'autre sans hâte : signe de grande maîtrise.",
+  "Ensemble, on transforme la tension en mouvement.",
+  "Le réveil est un lever de soleil : inutile de le brusquer.",
+  "En SSPI, la lenteur est une vertu cardinale.",
+  "Rendre le patient à son monde avec un peu plus de calme qu'à l'aller.",
+  "La chaleur d'une couverture vaut parfois tous les discours.",
+  "Laisser le temps aux idées de se reconnecter, sans précipitation.",
+  "Une extubation sereine, c'est un soupir qui libère toute la salle.",
+  "Le bon accueil en réveil, c'est une main sûre et un mot simple.",
+  "Revenir à soi doucement, comme on regagne la rive.",
+  "La douceur en fin de parcours scelle la qualité du voyage.",
+  "Un réveil apaisé est le plus discret des chefs-d'œuvre.",
+  "À 3h du matin, le monde est calme : accorde-toi de l'être aussi.",
+  "La nuit n'est pas un ennemi, c'est juste un décor plus lent.",
+  "Garder la flamme petite mais stable jusqu'à l'aube.",
+  "Les pensées de garde passent comme des nuages : ne les retiens pas toutes.",
+  "Un pas après l'autre dans le couloir endormi, sans faire de bruit.",
+  "L'aube qui se lève rappelle que même la garde a une fin.",
+  "Économiser ses mots la nuit, c'est garder sa force pour l'essentiel.",
+  "Le sommeil des autres est ton silence ; protège-le avec grâce.",
+  "S'appuyer sur le protocole quand les paupières deviennent lourdes.",
+  "Rentrer léger après la nuit : la plus belle récompense.",
+  "Si tu cherches la perfection, tu vas t'épuiser ; vise la cohérence et le calme.",
+  "L'anesthésie, c'est du feng shui appliqué aux constantes.",
+  "Même les câbles finissent par trouver leur paix… après trois essais.",
+  "Garder son flegme, c'est refuser de prêter ses nerfs à l'imprévu.",
+  "Un peu d'autodérision agit comme un lubrifiant sur les journées serrées.",
+  "Ne demande pas au bloc d'être prévisible, demande-toi d'être prêt.",
+  "Le vrai maître zen est celui qui ne s'énerve même plus devant un “petit cas”.",
+  "L'humour doux est une soupape qui ne fait jamais de bruit.",
+  "Tout passe : le stress, la garde, et même la mode des réunions.",
+  "Un esprit léger flotte mieux au-dessus des imprévus.",
+  "Calme dedans, clair dehors.",
+  "Vérifier, respirer, avancer.",
+  "Moins de bruit, plus de sens.",
+  "La paix est un réglage, pas un miracle.",
+  "Douceur, rigueur, café.",
+  "Ce moment suffit.",
+  "Garder l'axe, même en virage.",
+  "Simplicité d'abord.",
+  "Tout est à sa place, ou presque.",
+  "Belle vacation, esprit clair."
+];
+
+function renderDailyQuoteFooter() {
+  const now = new Date();
+  const daySeed = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+
+  const phrase = ZEN_QUOTES[daySeed % ZEN_QUOTES.length];
+  // Décalage / pas premier avec 10 pour varier le duo personnage + phrase
+  const imgIndex = (daySeed * 3 + 1) % QUOTE_IMAGES.length;
+  const fileName = QUOTE_IMAGES[imgIndex];
+
+  const imgEl = document.getElementById("daily-quote-img");
+  const phraseEl = document.getElementById("daily-quote-phrase");
+  const labelEl = document.getElementById("daily-quote-label");
+
+  if (phraseEl) phraseEl.textContent = `« ${phrase} »`;
+  if (labelEl) labelEl.textContent = `Dicton zen du jour · ${fileName.replace(/\.png$/i, "")}`;
+  if (imgEl) {
+    imgEl.src = `./${encodeURI(fileName)}`;
+    imgEl.alt = fileName.replace(/\.png$/i, "");
+  }
+}
+  
 function getPortalSession() {
   try {
     const raw = localStorage.getItem(PORTAL_AUTH.storageKey) || sessionStorage.getItem(PORTAL_AUTH.storageKey);
