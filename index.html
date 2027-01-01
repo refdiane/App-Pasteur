@@ -393,10 +393,9 @@ html, body {
   cursor: url("./Donut1.png") 16 16, auto;
 }
 
-a, button, [role="button"], .btn-next-quote {
+a, button, [role="button"] {
   cursor: url("./Donut1.png") 16 16, pointer;
 }
-
 </style>
 </head>
 <body>
@@ -444,7 +443,7 @@ a, button, [role="button"], .btn-next-quote {
 <main>
   <div class="grid" id="apps-grid"></div>
 </main>
-  
+
 <section class="daily-quote-footer" aria-label="Dicton du jour">
   <img id="daily-quote-img" class="daily-quote-img" alt="Personnage du jour" onerror="this.style.display='none';">
   <div class="daily-quote-text">
@@ -631,19 +630,25 @@ function renderDailyQuoteFooter() {
   // Décalage / pas premier avec 10 pour varier le duo personnage + phrase
   const imgIndex = (daySeed * 3 + 1) % QUOTE_IMAGES.length;
   const fileName = QUOTE_IMAGES[imgIndex];
+  const cleanName = fileName.replace(/\.png$/i, "");
 
   const imgEl = document.getElementById("daily-quote-img");
   const phraseEl = document.getElementById("daily-quote-phrase");
   const labelEl = document.getElementById("daily-quote-label");
 
   if (phraseEl) phraseEl.textContent = `« ${phrase} »`;
-  if (labelEl) labelEl.textContent = `Dicton zen du jour · ${fileName.replace(/\.png$/i, "")}`;
+  if (labelEl) labelEl.textContent = `Dicton zen du jour · ${cleanName}`;
   if (imgEl) {
+    imgEl.style.display = "";
+    imgEl.alt = cleanName;
+    imgEl.onerror = () => {
+      console.warn("Image dicton introuvable :", imgEl.src);
+      imgEl.style.display = "none";
+    };
     imgEl.src = `./${encodeURI(fileName)}`;
-    imgEl.alt = fileName.replace(/\.png$/i, "");
   }
 }
-  
+
 function getPortalSession() {
   try {
     const raw = localStorage.getItem(PORTAL_AUTH.storageKey) || sessionStorage.getItem(PORTAL_AUTH.storageKey);
@@ -778,6 +783,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (getPortalSession()) {
     document.getElementById("portal-login-modal").style.display = "none";
   }
+  renderDailyQuoteFooter();
 });
 </script>
 </body>
