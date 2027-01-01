@@ -622,24 +622,36 @@ const ZEN_QUOTES = [
   "Belle vacation, esprit clair."
 ];
 
+const QUOTE_BG_COLORS = [
+  "#FFD90F", // Jaune Simpson
+  "#7DD3FC", // Bleu ciel
+  "#F4A7B9", // Rose donut
+  "#86EFAC", // Vert doux
+  "#FDBA74", // Orange pêche
+  "#C4B5FD", // Lavande
+  "#FDE047", // Citron
+  "#67E8F9"  // Turquoise
+];
+
 function renderDailyQuoteFooter() {
   const now = new Date();
   const daySeed = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
 
   const phrase = ZEN_QUOTES[daySeed % ZEN_QUOTES.length];
-  // Décalage / pas premier avec 10 pour varier le duo personnage + phrase
   const imgIndex = (daySeed * 3 + 1) % QUOTE_IMAGES.length;
   const fileName = QUOTE_IMAGES[imgIndex];
   const cleanName = fileName.replace(/\.png$/i, "");
+  const bgColor = QUOTE_BG_COLORS[daySeed % QUOTE_BG_COLORS.length];
 
   const imgEl = document.getElementById("daily-quote-img");
   const phraseEl = document.getElementById("daily-quote-phrase");
   const labelEl = document.getElementById("daily-quote-label");
 
   if (phraseEl) phraseEl.textContent = `« ${phrase} »`;
-  if (labelEl) labelEl.textContent = `Dicton zen du jour · ${cleanName}`;
+  if (labelEl) labelEl.textContent = "Dicton du jour";
   if (imgEl) {
     imgEl.style.display = "";
+    imgEl.style.backgroundColor = bgColor;
     imgEl.alt = cleanName;
     imgEl.onerror = () => {
       console.warn("Image dicton introuvable :", imgEl.src);
@@ -649,6 +661,7 @@ function renderDailyQuoteFooter() {
   }
 }
 
+  
 function getPortalSession() {
   try {
     const raw = localStorage.getItem(PORTAL_AUTH.storageKey) || sessionStorage.getItem(PORTAL_AUTH.storageKey);
